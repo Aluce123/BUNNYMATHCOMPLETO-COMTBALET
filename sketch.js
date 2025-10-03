@@ -71,7 +71,7 @@ jogador.mover(0.08)
 botaopular = createButton('⤒')
   botaopular.position(width-120, height-125)
   botaopular.size(100,100);
-  botaopular.style('font-size', '20px')
+  botaopular.style('font-size', '40px')
   botaopular.style('background-color', 'violet')
   botaopular.style('border', '2px solid purple')
   botaopular.style('border-radius', '300px')
@@ -104,6 +104,7 @@ if(estadoJogo==="perdeu"){
     botaodireita.hide()
   botaoesquerda.hide()
   botaopular.hide()
+  botaoreiniciar.show()
   background("Forestgreen")
   textFont(fonte)
     fill(255);
@@ -502,8 +503,13 @@ if(moeda && moeda.corpo){
 }
 
     function windowResized(){
-        resizeCanvas(windowWidth, windowHeight);
+    if(windowWiddth < windowHeight){
+      resizeCanvas(windowWidth, windowHeight);
+
+    }else{
+      resizeCanvas(windowWidth, windowHeight);
     }
+      }
     // atividade: comentários + plataformas
 
     //adicionar imagem na porta, vê contas e alternativas, posicao da porta(1400, 1200, 100, 100)
